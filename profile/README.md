@@ -15,6 +15,7 @@ The core of LLZK is contained in [llzk-lib](https://github.com/project-llzk/llzk
     - [circom](https://github.com/project-llzk/circom)
     - [Halo2/PLONKish](https://github.com/project-llzk/haloumi)
     - [airbender](https://github.com/project-llzk/airbender-llzk-frontend)
+    - [Noir](https://github.com/project-llzk/noir_llzk)
 
 - Backends:
     - [R1CS](https://github.com/project-llzk/llzk-lib/tree/main/backends/r1cs)
@@ -28,3 +29,4 @@ The core of LLZK is contained in [llzk-lib](https://github.com/project-llzk/llzk
 - [Veridise](https://github.com/Veridise/)
 - [Ethereum Foundation](https://ethereum.foundation/)
 - [Galois](https://github.com/GaloisInc)
+- [Reilabs](https://github.com/reilabs)
