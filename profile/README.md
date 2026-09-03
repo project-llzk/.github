@@ -21,6 +21,7 @@ The core of LLZK is contained in [llzk-lib](https://github.com/project-llzk/llzk
     - [R1CS](https://github.com/project-llzk/llzk-lib/tree/main/backends/r1cs)
     - [ZK Vanguard](https://docs.veridise.com/zkvanguard/)
     - [Picus](https://github.com/Veridise/pcl-mlir)
+    - [SMT](https://github.com/project-llzk/llzk-lib/tree/main/backends/smt)
     - [zkLean](https://github.com/project-llzk/llzk-lib/tree/main/backends/zklean)
 
 
