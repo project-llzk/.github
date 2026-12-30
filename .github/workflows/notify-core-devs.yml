@@ -73,7 +73,7 @@ jobs:
               return [item for page in pages for item in (page[key] if key else page)]
 
           def receipt_for(comment, sha):
-              """Match the connector’s clean review to the current head commit."""
+              """Match the connector's clean review to the current head commit."""
               user = comment.get("user") or {}
               if user.get("login") != "chatgpt-codex-connector[bot]" or user.get("type") != "Bot":
                   return False
@@ -97,13 +97,10 @@ jobs:
               if any(r["conclusion"] not in ("success", "skipped") for r in runs):
                   return "Unsuccessful check"
 
-              # Downstream jobs may not have appeared yet. Consider only the latest
-              # PR run per workflow on this head, including runs that failed to start.
-              workflows = items(f"actions/runs?head_sha={sha}", "workflow_runs")
-              latest = {}
-              for run in sorted(workflows, key=lambda w: w["id"]):
-                  if run["event"] in ("pull_request", "pull_request_target"):
-                      latest[run["workflow_id"]] = run
+              # Downstream CI jobs may not have appeared yet. Wait for pull_request
+              # workflows only. Checks from all sources are already evaluated above.
+              workflows = items(f"actions/runs?event=pull_request&head_sha={sha}", "workflow_runs")
+              latest = {w["workflow_id"]: w for w in sorted(workflows, key=lambda w: w["id"])}
               if any(w["status"] != "completed" for w in latest.values()):
                   return "PR workflow still running"
               if any(w["conclusion"] not in ("success", "skipped") for w in latest.values()):
